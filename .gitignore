@@ -1,0 +1,7 @@
+# Third-party score data: not redistributed here.
+# Download it from Tobis Notenarchiv (see README) and place it at this path
+# if you want to regenerate score_BWV772.h.
+extras/BWV_0772.xml
+
+.DS_Store
+build/
