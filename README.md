@@ -2,12 +2,13 @@
 
 *[日本語版はこちら](README.ja.md)*
 
-![J.S. Bach](extras/js_bach.png)
-
 **A demo sketch for
 [mcx-arduino-core](https://github.com/teddokano/mcx-arduino-core). It drives
 the first and the second voice from separate PWM pins, playing two-part
 polyphony.**
+
+[A demo video is available<br />
+![demo](extras/youtube.png)](https://youtube.com/shorts/eucV-gJnHdA)
 
 | Voice | Pin | FlexPWM submodule |
 |---|---|---|
@@ -254,7 +255,7 @@ The tempo is fixed at conversion time (`--quarter-ms`).
 | `extras/musicxml2score.py` | MusicXML → `score_BWV772.h` converter |
 | `extras/BWV_0772.xml` | the source score. **Not included in this repository** — see above for where to get it |
 | `pitches.h` | note name → frequency macros (from the Arduino example) |
-| `extras/js_bach.png` / `extras/wiring.png` | figures for this README |
+| `extras/wiring.png` / `extras/youtube.png` / `extras/js_bach.png` | images that go with this README |
 
 `extras/` takes no part in the build. It holds the source score, the
 converter and the README's figures. The name is the one the Arduino library

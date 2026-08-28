@@ -2,11 +2,13 @@
 
 *[English version here](README.md)*
 
-![J.S. Bach](extras/js_bach.png)
-
 **[mcx-arduino-core](https://github.com/teddokano/mcx-arduino-core) の
 デモスケッチ．第一声部と第二声部を別々の PWM ピンで制御して，2声の
 ポリフォニーを鳴らす．**
+
+[デモビデオあります<br />
+![demo](extras/youtube.png)](https://youtube.com/shorts/eucV-gJnHdA)
+
 
 | 声部 | ピン | FlexPWM サブモジュール |
 |---|---|---|
@@ -242,7 +244,7 @@ python3 extras/musicxml2score.py extras/BWV_0772.xml --quarter-ms 600 > score_BW
 | `extras/musicxml2score.py` | MusicXML → `score_BWV772.h` の変換器 |
 | `extras/BWV_0772.xml` | 楽譜の元データ．**リポジトリには含まない**（上記から入手して置く） |
 | `pitches.h` | 音名 → 周波数マクロ（Arduino 標準サンプル由来） |
-| `extras/js_bach.png` / `extras/wiring.png` | この README の図版 |
+| `extras/wiring.png` / `extras/youtube.png` / `extras/js_bach.png` | この README の図版 |
 
 `extras/` はビルドに関与しない置き場．楽譜の元データ，変換器，README の
 図版が入っている．Arduino のライブラリ仕様で「IDE がビルド対象にしない
