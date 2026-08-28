@@ -51,8 +51,8 @@ This sketch puts the right hand on `PWM0` (sm2) and the left hand on `PWM2`
 ## How this differs from other polyphony demos
 
 There is no shortage of demos that play several notes at once on a
-microcontroller. In nearly all of them the CPU is what makes the sound, in
-one of three ways.
+microcontroller. In the ones I could find, the CPU is what makes the sound,
+in one of three ways.
 
 | Approach | Example | Character |
 |---|---|---|
@@ -73,10 +73,6 @@ This demo does none of those. **The PWM period register is the pitch.**
   ([musicxml_to_arduino](https://github.com/shvelo/musicxml_to_arduino),
   [XQuery/MusicXML to Arduino](https://en.wikibooks.org/wiki/XQuery/MusicXML_to_Arduino),
   and similar) mostly emit a single monophonic array for `tone()`.
-
-This comes from a survey of mostly English-language sources and is not
-exhaustive. It is not a claim of being first — only that this is not the
-usual shape.
 
 ## What you need
 
