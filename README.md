@@ -48,6 +48,36 @@ same frequency; independent pitches require crossing submodules.
 This sketch puts the right hand on `PWM0` (sm2) and the left hand on `PWM2`
 (sm1). `PWM4` (sm0) is still free, so a three-part sinfonia would fit.
 
+## How this differs from other polyphony demos
+
+There is no shortage of demos that play several notes at once on a
+microcontroller. In nearly all of them the CPU is what makes the sound, in
+one of three ways.
+
+| Approach | Example | Character |
+|---|---|---|
+| Toggle GPIOs from timer interrupts | [bhagman/Tone](https://github.com/bhagman/Tone) | voices = hardware timers: 3 on an Uno, 6 on a Mega, and those timers are then unavailable for anything else |
+| One interrupt servicing many pins | [Arduino Tone Polyphony](https://diyelectromusic.com/2021/02/05/arduino-tone-polyphony/) | up to 12 voices on an Uno, but pitch accuracy degrades in the upper octaves, each pin is hard-wired to one note, and it eats the main loop |
+| PWM as a DAC, synthesis in software | Mozzi, [ESP32Synth](https://github.com/danilogcrf2-oss/ESP32Synth) | any waveform and envelope you like; the output is mixed onto one pin and the CPU synthesises continuously |
+
+This demo does none of those. **The PWM period register is the pitch.**
+
+- **The CPU does nothing while a note sounds.** `loop()` is entirely free
+  apart from an envelope update every 2ms.
+- **Classic Arduino cannot do this at all**: `analogWrite()` is stuck at a
+  fixed 490/980Hz there. The approach only becomes available on a core that
+  exposes something like `analogWriteFrequency()`.
+- The voice count is bounded by **submodules, not timers** (three on this
+  chip).
+- The score is generated from MusicXML. The existing converters
+  ([musicxml_to_arduino](https://github.com/shvelo/musicxml_to_arduino),
+  [XQuery/MusicXML to Arduino](https://en.wikibooks.org/wiki/XQuery/MusicXML_to_Arduino),
+  and similar) mostly emit a single monophonic array for `tone()`.
+
+This comes from a survey of mostly English-language sources and is not
+exhaustive. It is not a claim of being first — only that this is not the
+usual shape.
+
 ## What you need
 
 | | Qty | |

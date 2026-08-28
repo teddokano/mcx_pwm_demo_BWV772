@@ -46,6 +46,35 @@ FlexPWM の周期レジスタは**サブモジュール単位**で，チャネ�
 このスケッチは右手に `PWM0`（sm2），左手に `PWM2`（sm1）を使う．
 `PWM4`（sm0）が空いているので，3声のシンフォニアも原理的には載る．
 
+## ほかの多声デモとの違い
+
+マイコンで多声を鳴らすデモは多い．ただし音を作っているのはほぼ CPU 側で，
+方式は3つに大別できる．
+
+| 方式 | 代表例 | 性格 |
+|---|---|---|
+| タイマ割り込みで GPIO をトグル | [bhagman/Tone](https://github.com/bhagman/Tone) | 声部数＝ハードウェアタイマ数．Uno で3声，Mega で6声．そのタイマは他に使えなくなる |
+| 1本の割り込みで多数のピンを叩く | [Arduino Tone Polyphony](https://diyelectromusic.com/2021/02/05/arduino-tone-polyphony/) | Uno で12声まで出る．ただし高音ほど音程精度が落ち，ピン1本＝音1つ固定で，CPU 時間を食う |
+| PWM を DAC にしてソフト合成 | Mozzi，[ESP32Synth](https://github.com/danilogcrf2-oss/ESP32Synth) | 波形もエンベロープも自由．出力は1ピンにミックスされ，CPU は合成を回し続ける |
+
+このデモはどれとも違って，**PWM ペリフェラルの周期レジスタが音程そのもの**
+になっている．
+
+- **発音中の CPU 負荷はゼロ**．`loop()` は丸ごと空いていて，2ms ごとの
+  エンベロープ更新以外に何もしていない
+- **古典的な Arduino ではこの方式が取れない．**`analogWrite()` の周波数が
+  490/980Hz に固定されていて変えられないため．`analogWriteFrequency()` に
+  相当するものを持つコアで初めて選択肢になる
+- 声部数の上限を決めるのはタイマ数ではなく**サブモジュール数**（このチップ
+  では3声）
+- 楽譜は MusicXML から生成する．既存の変換器
+  （[musicxml_to_arduino](https://github.com/shvelo/musicxml_to_arduino)，
+  [XQuery/MusicXML to Arduino](https://en.wikibooks.org/wiki/XQuery/MusicXML_to_Arduino) など）は
+  `tone()` 向けの単旋律配列を吐くものが中心
+
+なおこれは英語圏を中心に調べた範囲の話で，網羅的ではない．「世界初」を
+主張するものではなく，「定番の形ではない」という程度の意味．
+
 ## 用意するもの
 
 | | 数 | |
